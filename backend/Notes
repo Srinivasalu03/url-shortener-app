@@ -1,0 +1,55 @@
+Step 1: Setting up the Project:
+
+The first step is setting up the project. This is like getting your Lego baseplate and the specific blocks you need.
+
+    npm init: Creates a package.json file, which is the blueprint for your project.
+
+    npm install express: Express.js is a framework that helps build the web server. It's like a set of pre-made Lego pieces that help you build the house faster.
+
+    npm install mongoose: Mongoose helps you connect to and manage a MongoDB database. It's the translator that lets your code talk to the database.
+
+Step 2: Creating the Server:
+
+Next, you build the server, which is the foundation of your web application.
+
+    const app = express();: This line creates your server. Think of this app object as your Lego house, ready to be built.
+
+    app.listen(PORT, ...): This starts the server and assigns it an address, or port number, so people can find your house.
+
+Step 3: Connecting to the Database:
+
+Now you need a place to store your data, like the original and shortened URLs. MongoDB is a storage room for your data.
+
+    The connect.js file handles the connection to this storage room, ensuring your code can save and retrieve information.
+
+Step 4: Defining the Data Model:
+
+Before you can store anything, you need to define its structure.
+
+    A schema is the structure for your data, like a checklist for every item you put in the storage room. It ensures that every URL you store has the same parts: a short ID, an original URL, and a history of visits.
+
+Step 5: Creating the Routes:
+
+Routes are the different rooms in your Lego house. They define how your application responds to different requests.
+
+    router.post('/'): This is like the main entrance where people submit a URL to be shortened.
+
+    router.get('/:shortId'): This is a specific room for each shortened URL. When someone visits this room, they are redirected to the original URL.
+
+    router.get('/analytics/:shortId'): This is a special room where you can check statistics, like how many times a shortened URL has been visited.
+
+Step 6: Implementing the Controllers:
+
+Controllers are the people who manage each room. They handle the logic for each route.
+
+    The handleGenerateNewShortURL function takes the original URL and generates a short ID, then saves it to the database.
+
+    The handleRedirectToOriginalURL function looks up the original URL in the database and redirects the user.
+
+    The handleGetAnalytics function retrieves and returns the visit history for a shortened URL.
+
+Step 7: Putting It All Together:
+
+Finally, all the pieces are connected in the main index.js file.
+
+    The code connects to the database and tells the application to use the routes you defined, making the entire URL shortener functional.

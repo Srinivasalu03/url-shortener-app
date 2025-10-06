@@ -1,0 +1,13 @@
+Models required in mongoose
+
+Models -> require mongoose -> create schema -> elements -> create & call the schema -> export
+
+
+Routers required in express
+
+Routes -> require express -> create schema -> elements -> create & call the schema -> export
+
+
+Controller
+
+backend logic code.Everything required created and coded acoordingly
